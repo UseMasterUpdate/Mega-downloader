@@ -215,9 +215,6 @@ Just send any message containing a `mega.nz` link to queue a download.
 │   └── mega-telegram-bot.service # systemd unit for VPS
 ├── hf-space/
 │   └── README.md                 # Hugging Face Spaces config header
-├── .github/
-│   ├── workflows/ci.yml          # lint/build CI on push
-│   └── ISSUE_TEMPLATE/
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── README.md
