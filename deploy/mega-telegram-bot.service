@@ -1,0 +1,27 @@
+[Unit]
+Description=Mega to Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/mega-telegram-bot
+EnvironmentFile=/opt/mega-telegram-bot/.env
+ExecStart=/usr/bin/python3 /opt/mega-telegram-bot/mega_telegram_bot.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/opt/mega-telegram-bot/mega_bot.log
+StandardError=append:/opt/mega-telegram-bot/mega_bot.log
+
+[Install]
+WantedBy=multi-user.target
+
+# -----------------------------------------------------------------------
+# Install:
+#   sudo cp deploy/mega-telegram-bot.service /etc/systemd/system/mega-telegram-bot@youruser.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now mega-telegram-bot@youruser
+#   sudo systemctl status mega-telegram-bot@youruser
+#   journalctl -u mega-telegram-bot@youruser -f
+# -----------------------------------------------------------------------
