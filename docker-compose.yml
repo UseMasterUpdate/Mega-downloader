@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  mega-telegram-bot:
+    build: .
+    container_name: mega-telegram-bot
+    restart: unless-stopped
+    environment:
+      - API_ID=${API_ID}
+      - API_HASH=${API_HASH}
+      - BOT_TOKEN=${BOT_TOKEN}
+      - AUTHORIZED_USERS=${AUTHORIZED_USERS:-}
+      - MEGA_EMAIL=${MEGA_EMAIL:-}
+      - MEGA_PASSWORD=${MEGA_PASSWORD:-}
+      - DOWNLOAD_DIR=downloads
+      - LOG_FILE=mega_bot.log
+      - MAX_CONCURRENT_TASKS=${MAX_CONCURRENT_TASKS:-3}
+      - SPLIT_SIZE_GB=${SPLIT_SIZE_GB:-1.90}
+      - PROGRESS_UPDATE_INTERVAL=${PROGRESS_UPDATE_INTERVAL:-2.5}
+      - MAX_RETRIES=${MAX_RETRIES:-3}
+      - RETRY_BACKOFF_SECONDS=${RETRY_BACKOFF_SECONDS:-5}
+    volumes:
+      - ./downloads:/app/downloads
+      - ./mega_bot.log:/app/mega_bot.log
+    env_file:
+      - .env

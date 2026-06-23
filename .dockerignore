@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.env
+*.session
+*.session-journal
+mega_bot.log
+*.log
+downloads/
+README.md
+LICENSE
+.github/
+*.md
